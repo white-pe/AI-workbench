@@ -1,0 +1,97 @@
+@use './agent-stream-shared.scss' as shared;
+@use '@/styles/mixins' as *;
+
+.agent-stream-step {
+  margin: var(--space-1) 0;
+
+  > summary {
+    @include shared.stream-details-summary;
+  }
+
+  &[open] > summary::before {
+    transform: rotate(90deg);
+  }
+
+  &.is-done > summary {
+    color: var(--color-text-muted);
+  }
+
+  .step-icon {
+    display: inline-flex;
+    color: var(--color-text-muted);
+    font-size: 14px;
+  }
+
+  .step-label {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .step-label--tool {
+    font-family: var(--font-mono);
+    font-size: var(--de-font-xs);
+  }
+
+  .step-body {
+    margin: var(--space-1) 0 0;
+    padding: 0 0 0 var(--space-2);
+    border-left: 2px solid var(--stream-accent-border, var(--color-primary-border));
+    min-width: 0;
+  }
+
+  .step-text {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--de-font-sm);
+
+    &.msg-summary--markdown {
+      white-space: normal;
+    }
+  }
+
+  .step-payload {
+    @include shared.stream-payload-block;
+    margin: 0 0 var(--space-2);
+  }
+
+  .step-section-title {
+    margin: 0 0 var(--space-1);
+    font-size: var(--de-font-xs);
+    color: var(--color-text-muted);
+    font-weight: 600;
+  }
+}
+
+.agent-stream-text-block {
+  margin: 0;
+}
+
+.agent-stream-timeline :deep(.msg-summary) {
+  margin: 0;
+}
+
+.agent-stream-step-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-1) 0;
+  color: var(--color-text-muted);
+  font-size: var(--de-font-sm);
+}
+
+.agent-stream-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.agent-stream-inline-attach {
+  @include shared.stream-inline-attach;
+}
+
+.agent-stream-process-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}

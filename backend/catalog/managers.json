@@ -1,0 +1,48 @@
+{
+  "managers": [
+    {
+      "id": "manager_generic",
+      "name": "协作编排经理",
+      "role": "Manager",
+      "tag": "通用编排",
+      "description": "领域无关的任务编排 Manager，通过 CoPaw 生成 manager_plan 与 WorkflowSpec。",
+      "status": "online",
+      "statusLabel": "在线",
+      "selectable": true,
+      "qwenpawAgentId": "Zoq5kh"
+    },
+    {
+      "id": "mo4Fas",
+      "name": "报关协同经理",
+      "role": "Manager",
+      "tag": "报关编排",
+      "description": "报关业务专用 Manager，负责生成五步报关流程图、设置人机分闸并编排报关数字员工。",
+      "status": "online",
+      "statusLabel": "在线",
+      "selectable": true,
+      "qwenpawAgentId": "mo4Fas"
+    },
+    {
+      "id": "gHFqk8",
+      "name": "研发部-船员平台开发团队经理",
+      "role": "Manager",
+      "tag": "研发编排",
+      "description": "船员平台开发团队经理，涉及到船员平台相关文档查询、需求撰写与用户确认、原有代码查询、原有数据库查询、产品设计文档撰写等事项。",
+      "status": "online",
+      "statusLabel": "在线",
+      "selectable": true,
+      "qwenpawAgentId": "gHFqk8"
+    },
+    {
+      "id": "dBRYiy",
+      "name": "护工招聘面试经理",
+      "role": "Manager",
+      "tag": "招聘编排",
+      "description": "组织其他智能体，编排护工招聘面试流程。",
+      "status": "online",
+      "statusLabel": "在线",
+      "selectable": true,
+      "qwenpawAgentId": "dBRYiy"
+    }
+  ]
+}

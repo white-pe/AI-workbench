@@ -1,0 +1,108 @@
+@use './workbench-tokens' as tokens;
+
+.de-session-drawer.el-drawer {
+  @include tokens.workbench-local-tokens;
+
+  background: var(--de-surface-0);
+  border-left: 1px solid var(--de-border);
+  box-shadow: var(--de-shadow-elevated);
+
+  .el-drawer__header {
+    margin: 0;
+    padding: var(--de-space-4) var(--de-space-5);
+    border-bottom: 1px solid var(--de-border);
+    background: var(--de-surface-1);
+  }
+
+  .el-drawer__title {
+    font-family: var(--de-font-display);
+    font-size: var(--de-font-md);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--de-text);
+  }
+
+  .el-drawer__body {
+    padding: var(--de-space-5);
+    color: var(--de-text);
+    background: var(--de-surface-0);
+  }
+
+  .el-drawer__close-btn {
+    color: var(--de-text-muted);
+
+    &:hover {
+      color: var(--de-text);
+    }
+  }
+}
+
+.de-workbench {
+  .el-button--primary:not(.is-plain) {
+    --el-button-bg-color: var(--de-primary);
+    --el-button-border-color: var(--de-primary);
+    --el-button-hover-bg-color: var(--de-primary-hover);
+    --el-button-hover-border-color: var(--de-primary-hover);
+    font-weight: 600;
+  }
+
+  .el-button--primary.is-plain {
+    --el-button-text-color: var(--de-primary);
+    --el-button-bg-color: var(--de-primary-soft);
+    --el-button-border-color: var(--de-primary-border);
+    --el-button-hover-text-color: var(--de-primary-hover);
+    --el-button-hover-bg-color: color-mix(in srgb, var(--de-primary-soft) 65%, var(--de-surface-0));
+    --el-button-hover-border-color: var(--de-primary);
+    font-weight: 600;
+  }
+
+  .el-dialog {
+    border-radius: var(--de-radius-xl);
+    overflow: hidden;
+    box-shadow: var(--de-shadow-elevated);
+
+    .el-dialog__header {
+      margin: 0;
+      padding: var(--de-space-4) var(--de-space-5);
+      border-bottom: 1px solid var(--de-border);
+      background: var(--de-surface-1);
+    }
+
+    .el-dialog__title {
+      font-family: var(--de-font-display);
+      font-size: var(--de-font-md);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .el-dialog__body {
+      padding: var(--de-space-5);
+    }
+  }
+
+  .el-tabs__item {
+    font-size: var(--de-font-sm);
+    font-weight: 500;
+
+    &.is-active {
+      color: var(--de-primary);
+      font-weight: 600;
+    }
+  }
+
+  .el-tabs__active-bar {
+    background-color: var(--de-primary);
+    height: 2px;
+    border-radius: var(--de-radius-pill);
+  }
+
+  .el-splitter-bar__dragger-horizontal::before {
+    width: 3px;
+    border-radius: var(--de-radius-pill);
+    background-color: var(--de-border);
+  }
+
+  .el-textarea__inner:focus {
+    box-shadow: none;
+  }
+}

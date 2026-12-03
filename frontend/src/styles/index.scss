@@ -1,0 +1,50 @@
+@use './variables.scss';
+@use './surfaces';
+@use './dashboard-overview';
+@use './messages';
+@use './element-overrides';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--de-font-body);
+  font-size: var(--de-font-base);
+  line-height: var(--de-leading-normal);
+  color: var(--de-text);
+  background: var(--de-bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+  font-family: inherit;
+}
+
+a {
+  color: var(--de-primary);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--de-primary-hover);
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--de-font-display);
+  line-height: var(--de-leading-tight);
+}

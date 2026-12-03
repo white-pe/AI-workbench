@@ -1,0 +1,51 @@
+[project]
+name = "linli-workbench"
+version = "0.1.0"
+description = "麟鲤 AI 工作台 Demo 后端"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "alibabacloud-oss-v2>=1.3.0",
+    "alembic>=1.14.0",
+    "asyncmy>=0.2.9",
+    "cryptography>=44.0.0",
+    "fastapi>=0.136.1",
+    "httpx>=0.28.1",
+    "langchain-core>=1.4.0",
+    "langgraph>=1.2.0",
+    "pydantic-settings>=2.14.1",
+    "python-multipart>=0.0.28",
+    "sse-starlette>=2.2.1",
+    "sqlalchemy[asyncio]>=2.0.36",
+    "uvicorn[standard]>=0.47.0",
+]
+
+[project.scripts]
+linli-workbench = "linli_workbench.main:run"
+
+[project.optional-dependencies]
+agentscope = ["agentscope==1.0.18", "mcp>=1.13,<2", "openai>=2,<3"]
+
+[build-system]
+requires = ["uv_build>=0.11.14,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=9.0.3",
+    "pytest-asyncio>=1.3.0",
+    "pytest-xdist>=3.6.1",
+]
+
+[tool.alembic]
+script_location = "alembic"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+markers = [
+    "integration: FastAPI app + DATABASE_URL (alembic upgrade head)",
+    "mysql: persistence-layer tests (subset of integration)",
+    "unit: pure logic, no app fixture",
+]

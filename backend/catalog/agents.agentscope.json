@@ -1,0 +1,21 @@
+{"agents": [
+  {
+    "id": "scope-worker",
+    "name": "航运任务助理",
+    "role": "数字员工",
+    "tag": "航运文本与日期核对",
+    "description": "整理航运文本、对照任务材料中的信息，并使用日期算术核对天数。不访问浏览器或外部系统。",
+    "status": "online",
+    "statusLabel": "在线"
+  },
+  {
+    "id": "scope-risk",
+    "name": "风险审查员",
+    "role": "风险监控",
+    "tag": "风控",
+    "description": "审查任务和执行结果，发现高风险时通知工作台阻断。",
+    "status": "online",
+    "statusLabel": "在线",
+    "selectable": false
+  }
+]}

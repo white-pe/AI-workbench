@@ -1,0 +1,91 @@
+@use './agent-stream-shared.scss' as shared;
+@use '@/styles/mixins' as *;
+
+.msg-nested-scroll {
+  overflow-y: auto;
+  @include scroll-panel;
+  overscroll-behavior: auto;
+}
+
+.agent-stream-fold {
+  @include shared.stream-fold-shell;
+
+  &.is-invalid {
+    background: var(--color-warning-bg);
+    border-color: var(--color-warning-border);
+  }
+
+  > summary {
+    @include shared.stream-details-summary;
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  &[open] > summary::before {
+    transform: rotate(90deg);
+  }
+
+  .fold-summary {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .fold-body {
+    margin-top: var(--space-2);
+    display: grid;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .fold-section {
+    min-width: 0;
+
+    h6 {
+      margin: 0 0 var(--space-1);
+      font-size: var(--de-font-xs);
+      color: var(--color-text-secondary);
+      font-weight: 600;
+    }
+  }
+
+  .fold-text {
+    margin: 0;
+    line-height: var(--de-leading-relaxed);
+    overflow-wrap: anywhere;
+    color: var(--color-text-secondary);
+
+    &.msg-summary--markdown {
+      white-space: normal;
+    }
+  }
+
+  &.is-thought .fold-text.msg-nested-scroll {
+    margin-top: var(--space-2);
+    max-height: min(280px, 35vh);
+    padding-right: var(--space-1);
+  }
+
+  .fold-payload.msg-nested-scroll {
+    @include shared.stream-payload-block;
+  }
+
+  .part-status {
+    @include status-pill('info');
+    font-size: 10px;
+    padding: 2px 7px;
+
+    &.done {
+      @include status-pill('done');
+      font-size: 10px;
+      padding: 2px 7px;
+    }
+
+    &.error {
+      @include status-pill('failed');
+      font-size: 10px;
+      padding: 2px 7px;
+    }
+  }
+}

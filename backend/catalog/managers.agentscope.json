@@ -1,0 +1,11 @@
+{"managers": [
+  {
+    "id": "manager_generic",
+    "name": "协作编排经理",
+    "role": "Manager",
+    "tag": "任务规划",
+    "description": "规划基于任务上下文的文本与日期核对工作流，并汇总结果。",
+    "status": "online",
+    "statusLabel": "在线"
+  }
+]}

@@ -1,0 +1,122 @@
+@use './mixins' as *;
+@use './markdown-content';
+
+.de-workbench {
+  .msg-card {
+    @include message-card-shell;
+  }
+
+  .msg-hd {
+    @include message-header;
+  }
+
+  .msg-hd-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--de-space-2);
+    min-width: 0;
+  }
+
+  .msg-avatar {
+    @include message-avatar;
+  }
+
+  .msg-avatar--user {
+    @include message-avatar('user');
+  }
+
+  .msg-avatar--manager {
+    @include message-avatar('manager');
+  }
+
+  .msg-avatar--summary {
+    @include message-avatar('summary');
+  }
+
+  .msg-body {
+    @include message-body;
+  }
+
+  .msg-card:has(.msg-badge--running) .msg-body {
+    @include state-glow('active');
+    border-color: var(--color-primary-border);
+  }
+
+  .msg-author {
+    font-family: var(--de-font-display);
+    font-weight: 600;
+    font-size: var(--de-font-base);
+    letter-spacing: -0.01em;
+  }
+
+  .msg-role-tag {
+    font-size: var(--de-font-xs);
+    padding: 2px var(--de-space-2);
+    border-radius: var(--de-radius-pill);
+    background: var(--de-surface-2);
+    border: 1px solid var(--de-border);
+    color: var(--de-text-secondary);
+  }
+
+  .msg-badge {
+    @include status-pill('neutral');
+  }
+
+  .msg-badge--running {
+    @include status-pill('running');
+  }
+
+  .msg-badge--pending {
+    @include status-pill('pending');
+  }
+
+  .msg-badge--terminated {
+    @include status-pill('neutral');
+  }
+
+  .msg-summary {
+    margin: 0 0 var(--de-space-3);
+    font-size: var(--de-font-base);
+    line-height: var(--de-leading-relaxed);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .msg-invalid-hint {
+    margin: 0 0 var(--de-space-2);
+    font-size: var(--de-font-sm);
+    color: var(--de-warning);
+  }
+
+  .msg-status-line {
+    margin: var(--de-space-3) 0;
+    font-size: var(--de-font-sm);
+    color: var(--de-text-secondary);
+
+    &.error {
+      color: var(--de-danger);
+    }
+  }
+
+  .feed-messages {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    @include scroll-panel;
+    padding: var(--de-space-5) var(--de-space-6);
+
+    [data-message-id] {
+      @include de-enter;
+    }
+
+    [data-message-id]:nth-child(3n + 2) {
+      animation-delay: 40ms;
+    }
+
+    [data-message-id]:nth-child(3n + 3) {
+      animation-delay: 80ms;
+    }
+  }
+}

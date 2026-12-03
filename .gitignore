@@ -1,0 +1,25 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Local runtime data (events JSON, uploaded files)
+data/
+backend/reports/
+
+.idea/
+.cursor/
+.DS_Store
+.env
+.env.*
+!.env.*.example
+/AGENTSCOPE_RUNBOOK.md
+/产品说明文档.md
+/deploy/
+/backend/tests/
